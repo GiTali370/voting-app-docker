@@ -9,7 +9,7 @@ let express = require("express"),
   server = require("http").Server(app),
   io = require("socket.io")(server)
 
-io.set("transports", ["polling"])
+io.set("transports", ["websocket"])
 
 const port = 8888
 
