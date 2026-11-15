@@ -1,5 +1,6 @@
 using System;
 using System.Data.Common;
+using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Sockets;
@@ -12,6 +13,14 @@ namespace Worker
 {
     public class Program
     {
+        private static readonly string DbHost = Environment.GetEnvironmentVariable("DB_HOST") ?? "localhost";
+        private static readonly string DbUser = Environment.GetEnvironmentVariable("DB_USER") ?? "postgres";
+        private static readonly string DbPassword = Environment.GetEnvironmentVariable("DB_PASSWORD") ?? "postgres";
+        private static readonly string DbName = Environment.GetEnvironmentVariable("DB_NAME") ?? "postgres";
+        private static readonly string RedisHost = Environment.GetEnvironmentVariable("REDIS_HOST") ?? "localhost";
+
+        private static readonly string PgConnectionString =
+            $"Server={DbHost};Username={DbUser};Password={DbPassword};Database={DbName};";
         public static int Main(string[] args)
         {
             try
