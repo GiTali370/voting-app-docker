@@ -1,0 +1,36 @@
+services:
+  redis:
+    image: redis:7-alpine
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+
+  vote:
+    build: ./vote
+    environment:
+      REDIS_HOST: redis
+    ports:
+      - "8080:8080"
+
+  worker:
+    build: ./worker
+    environment:
+      REDIS_HOST: redis
+      DB_HOST: db
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: postgres
+
+  result:
+    build: ./result
+    environment:
+      DB_HOST: db
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: postgres
+    ports:
+      - "8888:8888"
