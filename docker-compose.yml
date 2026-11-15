@@ -58,7 +58,7 @@ services:
 
   worker:
     build: ./worker
-    image: aniceckr/voting-vote:1.0
+    image: aniceckr/voting-worker:1.0
     environment:
       REDIS_HOST: redis
       DB_HOST: db
@@ -83,7 +83,7 @@ services:
 
   result:
     build: ./result
-    image: aniceckr/voting-vote:1.0
+    image: aniceckr/voting-result:1.0
     environment:
       DB_HOST: db
       DB_USER: postgres
